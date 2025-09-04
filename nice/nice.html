@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>กันยาที่มีความสุขขขข 💕</title>
+<link rel="icon" type="image/png" href="pg/logo.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 50%, #f9a8d4 100%);
+            min-height: 100vh;
+        }
+        
+        .heart-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .photo-frame {
+            border: 8px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+        
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+        
+        .photo-frame:nth-child(even) {
+            transform: rotate(2deg);
+        }
+        
+        .photo-frame:nth-child(even):hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- หน้าล็อกอิน -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white/80 backdrop-blur-sm rounded-3xl shadow-2xl p-8 w-full max-w-md fade-in">
+            <div class="text-center mb-8">
+                <div class="text-6xl mb-4 heart-float">💕</div>
+                <h1 class="text-3xl font-bold text-pink-800 mb-2">วันสำคัญของเราาาา</h1>
+                <p class="text-pink-600">กรุณาใส่รหัสผ่านเพื่อเข้าสู่ความทรงจำ</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-pink-700 font-medium mb-2">รหัสผ่าน</label>
+                    <input 
+                        type="password" 
+                        id="passwordInput"
+                        placeholder="วันที่เราเริ่มต้น..."
+                        class="w-full px-4 py-3 border-2 border-pink-200 rounded-xl focus:border-pink-400 focus:outline-none text-center text-lg"
+                    >
+                </div>
+                
+                <button 
+                    onclick="checkPassword()"
+                    class="w-full bg-gradient-to-r from-pink-400 to-pink-600 text-white font-medium py-3 rounded-xl hover:from-pink-500 hover:to-pink-700 transition-all duration-300 transform hover:scale-105"
+                >
+                    เข้าสู่ความทรงจำ 💖
+                </button>
+                
+                <div id="errorMessage" class="text-red-500 text-center text-sm hidden">
+                    รหัสผ่านไม่ถูกต้อง มึงลืมได้ไงว้า่า 💔
+                </div>
+            </div>
+            
+            <div class="mt-6 text-center text-pink-500 text-sm">
+                💡 คำใบ้: ไม่บอกเดาเอาเองงงงง
+            </div>
+        </div>
+    </div>
+
+    <!-- หน้าหลัก -->
+    <div id="mainPage" class="hidden min-h-screen p-4">
+        <!-- Header -->
+        <header class="text-center py-8 fade-in">
+            <h1 class="text-5xl font-bold text-pink-800 mb-4">
+                🌸 วันครบรอบของเราาาาาาาา 🌸
+            </h1>
+            <p class="text-xl text-pink-700">ความทรงจำที่ดีที่สุดของเค้าา</p>
+            <div class="flex justify-center space-x-4 mt-4 text-4xl">
+                <span class="heart-float">💕</span>
+                <span class="heart-float" style="animation-delay: 0.5s;">💖</span>
+                <span class="heart-float" style="animation-delay: 1s;">💝</span>
+            </div>
+        </header>
+<!-- วิดีโอส่วน -->
+<section class="max-w-6xl mx-auto mb-12 fade-in">
+    <h2 class="text-3xl font-bold text-pink-800 text-center mb-8">
+        📹 รูปที่เค้าชอบที่สู๊ดดดดดดดดด
+    </h2>
+    <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl">
+        <div class="aspect-video bg-gradient-to-br from-pink-100 to-pink-200 rounded-2xl flex items-center justify-center border-4 border-pink-300">
+            <img 
+                src="pg/ชอบมาก.jpg" 
+                alt="💕  💕" 
+                class="w-full h-full rounded-2xl object-cover"
+            >
+        </div>
+    </div>
+</section>
+
+
+        <!-- แกลเลอรี่รูปภาพ -->
+        <section class="max-w-6xl mx-auto mb-12 fade-in">
+            <h2 class="text-3xl font-bold text-pink-800 text-center mb-8">
+                📸 รูปในความทรงจำที่ดีดีดีดีของเค้าาาาาาาาาาาา
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-4">
+                <!-- รูปภาพ 1 -->
+                <div class="photo-frame rounded-2xl overflow-hidden bg-white">
+                    <img 
+                        src="pg/ไน้ (1).jpeg"
+                        alt="ไปหากันครั้งแรก"
+                        class="w-full h-64 object-cover"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 300\'%3E%3Crect width=\'300\' height=\'300\' fill=\'%23fce7f3\'/%3E%3Ccircle cx=\'150\' cy=\'120\' r=\'40\' fill=\'%23f9a8d4\'/%3E%3Ccircle cx=\'130\' cy=\'110\' r=\'5\' fill=\'%23be185d\'/%3E%3Ccircle cx=\'170\' cy=\'110\' r=\'5\' fill=\'%23be185d\'/%3E%3Cpath d=\'M130 140 Q150 160 170 140\' stroke=\'%23be185d\' stroke-width=\'3\' fill=\'none\'/%3E%3Ctext x=\'150\' y=\'220\' text-anchor=\'middle\' font-size=\'16\' fill=\'%23be185d\'%3E💕 รูปของเรา 💕%3C/text%3E%3C/svg%3E'; this.alt='ใส่รูปที่ images/picture1.jpg';"
+                    >
+                </div>
+
+                <!-- รูปภาพ 2 -->
+                <div class="photo-frame rounded-2xl overflow-hidden bg-white">
+                    <img 
+                        src="pg/ไน้ (1).jpg"
+                        alt="ความทรงจำที่ 2"
+                        class="w-full h-64 object-cover"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 300\'%3E%3Crect width=\'300\' height=\'300\' fill=\'%23fbcfe8\'/%3E%3Cheart cx=\'150\' cy=\'150\' r=\'60\' fill=\'%23f472b6\'/%3E%3Ctext x=\'150\' y=\'250\' text-anchor=\'middle\' font-size=\'16\' fill=\'%23be185d\'%3E💖 ช่วงเวลาดีๆ 💖%3C/text%3E%3C/svg%3E'; this.alt='ใส่รูปที่ images/picture2.jpg';"
+                    >
+                </div>
+
+                <!-- รูปภาพ 3 -->
+                <div class="photo-frame rounded-2xl overflow-hidden bg-white">
+                    <img 
+                        src="pg/ไน้ (2).jpg"
+                        alt="ความทรงจำที่ 3"
+                        class="w-full h-64 object-cover"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 300\'%3E%3Crect width=\'300\' height=\'300\' fill=\'%23f9a8d4\'/%3E%3Cstar cx=\'150\' cy=\'150\' r=\'50\' fill=\'%23ec4899\'/%3E%3Ctext x=\'150\' y=\'250\' text-anchor=\'middle\' font-size=\'16\' fill=\'%23be185d\'%3E⭐ ดาวของเรา ⭐%3C/text%3E%3C/svg%3E'; this.alt='ใส่รูปที่ images/picture3.jpg';"
+                    >
+                </div>
+
+                <!-- รูปภาพ 4 -->
+                <div class="photo-frame rounded-2xl overflow-hidden bg-white">
+                    <img 
+                        src="pg/ไน้ (3).jpg"
+                        alt="ความทรงจำที่ 4"
+                        class="w-full h-64 object-cover"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 300\'%3E%3Crect width=\'300\' height=\'300\' fill=\'%23fce7f3\'/%3E%3Ccircle cx=\'100\' cy=\'120\' r=\'30\' fill=\'%23f9a8d4\'/%3E%3Ccircle cx=\'200\' cy=\'120\' r=\'30\' fill=\'%23f9a8d4\'/%3E%3Cpath d=\'M70 180 Q150 220 230 180\' stroke=\'%23be185d\' stroke-width=\'4\' fill=\'none\'/%3E%3Ctext x=\'150\' y=\'270\' text-anchor=\'middle\' font-size=\'16\' fill=\'%23be185d\'%3E😊 รอยยิ้มของเรา 😊%3C/text%3E%3C/svg%3E'; this.alt='ใส่รูปที่ images/picture4.jpg';"
+                    >
+                </div>
+
+                <!-- รูปภาพ 5 -->
+                <div class="photo-frame rounded-2xl overflow-hidden bg-white">
+                    <img 
+                        src="pg/ไน้ (4).jpg"
+                        alt="ความทรงจำที่ 5"
+                        class="w-full h-64 object-cover"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 300\'%3E%3Crect width=\'300\' height=\'300\' fill=\'%23fbcfe8\'/%3E%3Cpath d=\'M150 50 L180 120 L250 120 L200 170 L220 240 L150 200 L80 240 L100 170 L50 120 L120 120 Z\' fill=\'%23f472b6\'/%3E%3Ctext x=\'150\' y=\'280\' text-anchor=\'middle\' font-size=\'16\' fill=\'%23be185d\'%3E🌟 ความสุขของเรา 🌟%3C/text%3E%3C/svg%3E'; this.alt='ใส่รูปที่ images/picture5.jpg';"
+                    >
+                </div>
+
+                <!-- รูปภาพ 6 -->
+                <div class="photo-frame rounded-2xl overflow-hidden bg-white">
+                    <img 
+                        src="pg/nice.jpg"
+                        alt="ความทรงจำที่ 6"
+                        class="w-full h-64 object-cover"
+                        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 300 300\'%3E%3Crect width=\'300\' height=\'300\' fill=\'%23f9a8d4\'/%3E%3Cpath d=\'M150 80 C120 80 100 100 100 130 C100 180 150 220 150 220 C150 220 200 180 200 130 C200 100 180 80 150 80 Z\' fill=\'%23ec4899\'/%3E%3Ctext x=\'150\' y=\'270\' text-anchor=\'middle\' font-size=\'16\' fill=\'%23be185d\'%3E💝 รักของเรา 💝%3C/text%3E%3C/svg%3E'; this.alt='ใส่รูปที่ images/picture6.jpg';"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- ข้อความรัก -->
+        <section class="max-w-4xl mx-auto text-center py-12 fade-in">
+            <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl">
+                <h2 class="text-3xl font-bold text-pink-800 mb-6">💌 ข้อความจากใจ</h2>
+                <p class="text-lg text-pink-700 leading-relaxed mb-6">
+                    "💕 ขอบคุณที่เข้ามาทำให้ชีวิตของเค้า มาทำให้เค้าเป็นผู้ชายที่มีความสุขที่สุดในโลกกกกเลยนะ
+                     การที่มีเธอเเข้ามาในชีวติมันสอนอะไรหลายอย่างเลย สอนการเข้าใจอีกฝ่ายเวลาจะพูดอะไร เค้าเข้าใจแล้วว่าความรักที่ดีมันเป็นยังไง
+                     ครบรอบ3เดือนครั้งนี้เค้าขอมีเธอไปในทุกๆวันหัวเราะด้วยกันเศร้าด้วยกันไปไหนไปด้วยกันเค้าขอขอบคุณจริงๆนะที่มาทำให้เค้าสดใสได้
+                        เค้ารักไนท์นะนะนะนะ 💕"
+                </p>
+                <div class="flex justify-center space-x-2 text-2xl">
+                    <span>💕</span>
+                    <span>💖</span>
+                    <span>💝</span>
+                    <span>💗</span>
+                    <span>💓</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-8 text-pink-600">
+            <p class="text-lg font-medium">💕 6 กันยายน 2568 💕</p>
+            <p class="text-sm mt-2">ขอให้มีกันไปตลอดเลยนะนะนะ</p>
+        </footer>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const input = document.getElementById('passwordInput');
+            const errorMessage = document.getElementById('errorMessage');
+            const password = input.value.trim();
+            
+            // รหัสผ่านที่ถูกต้อง
+            const correctPasswords = ['6/6/68', '6668'];
+            
+            if (correctPasswords.includes(password)) {
+                // รหัสถูกต้อง - เข้าสู่หน้าหลัก
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('mainPage').classList.remove('hidden');
+                
+                // เพิ่มเอฟเฟกต์การเข้า
+                document.getElementById('mainPage').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('mainPage').style.transition = 'opacity 1s ease-in';
+                    document.getElementById('mainPage').style.opacity = '1';
+                }, 100);
+                
+            } else {
+                // รหัสผิด - แสดงข้อความผิดพลาด
+                errorMessage.classList.remove('hidden');
+                input.classList.add('shake');
+                input.value = '';
+                input.focus();
+                
+                // เอาเอฟเฟกต์สั่นออกหลัง 0.5 วินาที
+                setTimeout(() => {
+                    input.classList.remove('shake');
+                }, 500);
+                
+                // ซ่อนข้อความผิดพลาดหลัง 3 วินาที
+                setTimeout(() => {
+                    errorMessage.classList.add('hidden');
+                }, 3000);
+            }
+        }
+        
+        // ให้กด Enter เพื่อเข้าสู่ระบบได้
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+        
+        // Focus ที่ช่องรหัสผ่านเมื่อโหลดหน้า
+        window.addEventListener('load', function() {
+            document.getElementById('passwordInput').focus();
+        });
+        
+
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9795112f066414aa',t:'MTc1NjkwMDYyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
